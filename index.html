@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>စမွေ — မြန်မာလက်ဖက်ရည်ဆိုင်</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Myanmar:wght@500;600;700;800&family=Nunito:wght@600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -22,11 +22,16 @@
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
-      font-family: 'Padauk', 'Nunito', sans-serif;
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', 'Myanmar Text', 'Nunito', sans-serif;
+      line-height: 1.55;
       background-color: #d88342;
     }
     h1, h2, h3, .font-display {
-      font-family: 'Padauk', 'Fredoka', sans-serif;
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', 'Myanmar Text', 'Fredoka', sans-serif;
+      line-height: 1.45;
+    }
+    button, input, label, span, p, div {
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', 'Myanmar Text', 'Nunito', sans-serif;
     }
     canvas {
       display: block;
@@ -101,81 +106,81 @@
   <canvas id="gameCanvas"></canvas>
 
   <!-- HARVEST MOON STYLE TOP HUD BAR -->
-  <div id="topHud" class="fixed top-2 sm:top-3 inset-x-2 sm:inset-x-3 z-20 flex items-start justify-between gap-2 pointer-events-none" style="padding-top: env(safe-area-inset-top);">
+  <div id="topHud" class="fixed top-1.5 sm:top-3 inset-x-1.5 sm:inset-x-3 z-20 flex items-start justify-between gap-1.5 sm:gap-2 pointer-events-none" style="padding-top: env(safe-area-inset-top);">
     <!-- Top-Left: Classic Harvest Moon Season / Day / Clock & Order Widget -->
-    <div class="flex flex-col gap-1.5 pointer-events-auto">
-      <div class="hm-wood-panel rounded-2xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-3 text-[#4a2810]">
+    <div class="flex flex-col gap-1 sm:gap-1.5 pointer-events-auto min-w-0 shrink">
+      <div class="hm-wood-panel rounded-xl sm:rounded-2xl px-2 sm:px-3.5 py-1 sm:py-2 flex items-center gap-1.5 sm:gap-3 text-[#4a2810]">
         <!-- Season Sun/Weather Medallion -->
-        <div id="hmSeasonBadge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-b from-[#ffdf6b] to-[#f29f24] border-2 border-[#7c4720] flex items-center justify-center text-lg sm:text-xl shadow-inner shrink-0">
+        <div id="hmSeasonBadge" class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-b from-[#ffdf6b] to-[#f29f24] border-2 border-[#7c4720] flex items-center justify-center text-sm sm:text-xl shadow-inner shrink-0">
           ☀️
         </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-black text-[#7c4720]">
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-1 text-[10px] sm:text-xs font-black text-[#7c4720] truncate">
             <span id="hudSeasonLabel">ဆောင်းဦး • နေ့ <span id="hudDayNum">၁</span></span>
-            <span class="px-1.5 py-0.2 rounded bg-[#d9be8f] text-[#4a2810] text-[10px]">AM/PM</span>
+            <span class="hidden xs:inline-block px-1 py-0.2 rounded bg-[#d9be8f] text-[#4a2810] text-[9px] sm:text-[10px]">AM/PM</span>
           </div>
-          <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#3d1f0a] mt-0.5">
+          <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-extrabold text-[#3d1f0a] mt-0.5 whitespace-nowrap">
             <span>⏱️ <span id="hudTimer">105 စက္ကန့်</span></span>
             <span class="text-[#b58958]">|</span>
             <span>🍵 <span id="hudServed">0/8</span></span>
-            <span id="hudComboBadge" class="hidden px-1.5 py-0.5 rounded bg-[#e6533c] text-white text-[10px] font-black">x2!</span>
+            <span id="hudComboBadge" class="hidden px-1 py-0.5 rounded bg-[#e6533c] text-white text-[9px] sm:text-[10px] font-black">x2!</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Top-Right: Harvest Moon Gold (Kyats) & Affection Heart Box + Wooden Menu Buttons -->
-    <div class="flex flex-col items-end gap-1.5 pointer-events-auto">
-      <div class="flex items-center gap-1.5">
+    <div class="flex flex-col items-end gap-1 sm:gap-1.5 pointer-events-auto shrink-0">
+      <div class="flex items-center gap-1 sm:gap-1.5">
         <!-- Affection Heart Box -->
         <div title="ခွေးကလေးကို ချော့မြှူ၍ စိတ်ခံစားချက် အမှတ်စုဆောင်းပါ"
-          class="hm-wood-panel h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl flex items-center gap-1 text-[#b8284b] text-xs sm:text-sm font-black">
-          <span class="text-sm sm:text-base">❤️</span>
+          class="hm-wood-panel h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center gap-1 text-[#b8284b] text-[11px] sm:text-sm font-black">
+          <span class="text-xs sm:text-base">❤️</span>
           <span id="hudEmotion">0</span>
         </div>
 
         <!-- Gold / Kyats Purse Box -->
-        <div class="hm-wood-panel h-9 sm:h-10 px-3 sm:px-4 rounded-xl flex items-center gap-1.5 text-[#4a2810] text-xs sm:text-sm font-black">
-          <span class="w-5 h-5 rounded-full bg-[#ffcf40] border border-[#8a5612] flex items-center justify-center text-[11px] text-[#6e3f06] font-black">G</span>
+        <div class="hm-wood-panel h-8 sm:h-10 px-2 sm:px-4 rounded-xl flex items-center gap-1 sm:gap-1.5 text-[#4a2810] text-[11px] sm:text-sm font-black whitespace-nowrap">
+          <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#ffcf40] border border-[#8a5612] flex items-center justify-center text-[10px] sm:text-[11px] text-[#6e3f06] font-black shrink-0">G</span>
           <span id="hudMoney" class="text-[#9e4716]">0 ကျပ်</span>
         </div>
       </div>
 
       <!-- Wooden Quick-Tool Buttons -->
-      <div class="flex items-center gap-1 sm:gap-1.5">
+      <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap justify-end">
         <button id="btnShop" title="ဆိုင်အဆင့်မြှင့်တင်ရန်"
-          class="btn-bounce hm-wood-btn h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl flex items-center gap-1 text-xs font-extrabold">
+          class="btn-bounce hm-wood-btn h-7 sm:h-9 px-2 sm:px-3 rounded-lg sm:rounded-xl flex items-center gap-1 text-[11px] sm:text-xs font-extrabold">
           <span>🛒</span>
           <span class="hidden sm:inline">ဆိုင်</span>
         </button>
 
         <button id="btnXmas" title="ခရစ္စမတ် အပြင်အဆင်"
-          class="btn-bounce hm-wood-btn h-8 sm:h-9 px-2 sm:px-2.5 rounded-xl flex items-center gap-1 text-xs font-extrabold">
+          class="btn-bounce hm-wood-btn h-7 sm:h-9 px-1.5 sm:px-2.5 rounded-lg sm:rounded-xl flex items-center gap-1 text-[11px] sm:text-xs font-extrabold">
           <span>🎄</span>
         </button>
 
         <button id="btnDayNight" title="နေ့ / ည ပြောင်းရန်"
-          class="btn-bounce hm-wood-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm">
+          class="btn-bounce hm-wood-btn w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-xs sm:text-sm">
           <span id="dayNightIcon">☀️</span>
         </button>
 
         <button id="btnSound" title="အသံ အဖွင့်/အပိတ်"
-          class="btn-bounce hm-wood-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm">
+          class="btn-bounce hm-wood-btn w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-xs sm:text-sm">
           <span id="soundIcon">🔊</span>
         </button>
 
         <button id="btnPause" title="ခေတ္တရပ်ရန် (P)"
-          class="btn-bounce hm-wood-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-xs sm:text-sm font-extrabold">
+          class="btn-bounce hm-wood-btn w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-[11px] sm:text-sm font-extrabold">
           <span id="pauseIcon">⏸️</span>
         </button>
 
         <button id="btnHelp" title="ကစားနည်းလမ်းညွှန်"
-          class="btn-bounce hm-wood-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-xs font-black">
+          class="btn-bounce hm-wood-btn w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-[11px] sm:text-xs font-black">
           ?
         </button>
 
         <button id="btnOpenUpload"
-          class="btn-bounce hm-gold-btn h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl flex items-center gap-1 text-xs font-extrabold">
+          class="btn-bounce hm-gold-btn h-7 sm:h-9 px-2 sm:px-3 rounded-lg sm:rounded-xl flex items-center gap-1 text-[11px] sm:text-xs font-extrabold">
           <span>🎨</span>
           <span class="hidden sm:inline">ပုံတင်ရန်</span>
         </button>
@@ -183,16 +188,16 @@
     </div>
   </div>
 
-  <!-- HARVEST MOON HELD ITEM SLOTS (Bottom-Left on Desktop, Top-Left Sub-bar on Mobile) -->
-  <div id="hmHeldSlotsBar" class="fixed top-16 sm:top-auto sm:bottom-4 left-2 sm:left-4 z-20 pointer-events-none flex items-center gap-1.5" style="padding-bottom: env(safe-area-inset-bottom);">
-    <div class="hm-wood-panel rounded-2xl p-1.5 flex items-center gap-1.5">
+  <!-- HARVEST MOON HELD ITEM SLOTS (Below Top-Left HUD on Mobile, Bottom-Left on Desktop) -->
+  <div id="hmHeldSlotsBar" class="fixed top-[58px] sm:top-auto sm:bottom-4 left-1.5 sm:left-4 z-20 pointer-events-none flex items-center gap-1.5" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
+    <div class="hm-wood-panel rounded-xl sm:rounded-2xl p-1 sm:p-1.5 flex items-center gap-1 sm:gap-1.5">
       <div class="text-[10px] font-black text-[#7c4720] px-1 hidden sm:block leading-tight text-center">
         ဗန်း<br/>လက်ထဲ
       </div>
-      <div id="heldSlot0" class="hm-slot-box w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg font-bold text-[#9c7a54]">
+      <div id="heldSlot0" class="hm-slot-box w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl flex items-center justify-center text-sm sm:text-lg font-bold text-[#9c7a54]">
         ·
       </div>
-      <div id="heldSlot1" class="hm-slot-box w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg font-bold text-[#9c7a54]">
+      <div id="heldSlot1" class="hm-slot-box w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl flex items-center justify-center text-sm sm:text-lg font-bold text-[#9c7a54]">
         ·
       </div>
     </div>
@@ -200,24 +205,24 @@
 
   <!-- HARVEST MOON STYLE CONTEXTUAL DIALOGUE / ACTION PROMPT -->
   <button id="contextActionPill"
-    class="hidden fixed bottom-24 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 hm-wood-panel px-4 py-2 sm:py-2.5 rounded-2xl flex items-center gap-2.5 text-[#3d1f0a] text-xs sm:text-sm font-extrabold btn-bounce cursor-pointer max-w-[90vw]">
-    <span class="w-6 h-6 rounded-lg bg-[#d95338] border border-[#7c2414] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-xs">A</span>
+    class="hidden fixed bottom-28 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 hm-wood-panel px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl flex items-center gap-2 text-[#3d1f0a] text-xs sm:text-sm font-extrabold btn-bounce cursor-pointer max-w-[92vw]">
+    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-[#d95338] border border-[#7c2414] text-white text-[11px] sm:text-xs font-black flex items-center justify-center shrink-0 shadow-xs">A</span>
     <span id="contextActionText" class="truncate">ပြုလုပ်ရန်</span>
     <span class="text-[#b84a27] text-xs animate-bounce">▼</span>
   </button>
 
   <!-- MOBILE TOUCH CONTROLS (Virtual Joystick + Harvest Moon 'A' Action Button) -->
-  <div id="mobileTouchControls" class="fixed inset-x-4 bottom-4 z-20 flex items-end justify-between pointer-events-none select-none" style="padding-bottom: env(safe-area-inset-bottom);">
+  <div id="mobileTouchControls" class="fixed inset-x-3 bottom-3 z-20 flex items-end justify-between pointer-events-none select-none" style="padding-bottom: env(safe-area-inset-bottom);">
     <!-- Virtual Joystick -->
-    <div id="touchJoystickZone" class="w-28 h-28 rounded-full bg-[#f5e6c8]/55 border-3 border-[#7c4720]/80 backdrop-blur-xs relative pointer-events-auto flex items-center justify-center shadow-lg">
-      <div id="touchJoystickKnob" class="w-12 h-12 rounded-full hm-gold-btn shadow-md transition-transform duration-75"></div>
+    <div id="touchJoystickZone" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#f5e6c8]/60 border-3 border-[#7c4720]/85 backdrop-blur-xs relative pointer-events-auto flex items-center justify-center shadow-lg">
+      <div id="touchJoystickKnob" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full hm-gold-btn shadow-md transition-transform duration-75"></div>
     </div>
 
     <!-- Big Harvest Moon 'A' Action Button -->
     <button id="touchActionBtn"
-      class="w-20 h-20 rounded-full hm-green-btn font-black text-base shadow-xl pointer-events-auto flex flex-col items-center justify-center leading-tight btn-bounce">
-      <span class="text-xl">🍵</span>
-      <span class="text-[11px]">ပြုလုပ်ရန်</span>
+      class="w-16 h-16 sm:w-20 sm:h-20 rounded-full hm-green-btn font-black text-sm sm:text-base shadow-xl pointer-events-auto flex flex-col items-center justify-center leading-tight btn-bounce">
+      <span class="text-lg sm:text-xl">🍵</span>
+      <span class="text-[10px] sm:text-[11px]">ပြုလုပ်ရန်</span>
     </button>
   </div>
 
@@ -815,20 +820,20 @@
       }
 
       if (isPortrait) {
-        // Tight focus on the Tea Shop Veranda, Counter, Customers & Front Courtyard Puppy
-        const focusW = 670;
-        const focusCenterX = 725;
-        const focusCenterY = 365;
-        const scale = Math.max(w / focusW, h / 660);
+        // Fit the full width of the Tea Shop (stations + 4 customer slots + puppy) cleanly on portrait phones
+        const focusW = 635;
+        const focusCenterX = 735;
+        const focusCenterY = 385;
+        const scale = Math.min(w / focusW, h / 560);
         state.camera.scale = scale;
         state.camera.offsetX = w / 2 - focusCenterX * scale;
-        state.camera.offsetY = h / 2 - focusCenterY * scale;
+        state.camera.offsetY = h * 0.48 - focusCenterY * scale;
       } else if (isTouchDevice && w <= 960) {
         // Phone landscape framing: zoom closely into active shop + courtyard zone
-        const focusW = 740;
-        const focusH = 510;
-        const focusCenterX = 725;
-        const focusCenterY = 368;
+        const focusW = 720;
+        const focusH = 490;
+        const focusCenterX = 730;
+        const focusCenterY = 372;
         const scale = Math.min(w / focusW, h / focusH);
         state.camera.scale = scale;
         state.camera.offsetX = w / 2 - focusCenterX * scale;
@@ -1695,7 +1700,7 @@
 
       for (const ft of state.floatingTexts) {
         ctx.globalAlpha = Math.min(1, ft.life);
-        ctx.font = '800 17px "Padauk", "Nunito", sans-serif';
+        ctx.font = '700 17px "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif';
         ctx.textAlign = 'center';
         ctx.strokeStyle = '#3b210e';
         ctx.lineWidth = 4;
@@ -1849,7 +1854,7 @@
         ctx.drawImage(state.customImages.banner, signX + 4, signY + 4, signW - 8, signH - 8);
         ctx.restore();
       } else {
-        ctx.font = '700 18px "Padauk", "Fredoka", sans-serif';
+        ctx.font = '700 17px "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif';
         ctx.fillStyle = '#573318';
         ctx.textAlign = 'center';
         ctx.fillText(`🏮 ${state.shopName} 🏮`, signX + signW / 2, signY + 34);
@@ -2013,7 +2018,7 @@
         }
 
         // Station Name Tag
-        ctx.font = '700 12px "Padauk", "Nunito", sans-serif';
+        ctx.font = '700 12px "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#4e2d16';
         ctx.fillText(st.label, 0, 34);
@@ -2547,12 +2552,12 @@
           ctx.closePath();
           ctx.fill();
 
-          ctx.font = '800 12px "Padauk", sans-serif';
+          ctx.font = '700 12px "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif';
           ctx.fillStyle = '#b31217';
           ctx.textAlign = 'center';
           ctx.fillText(c.rudeText, jitterX, by + 21);
 
-          ctx.font = '800 11px "Padauk", sans-serif';
+          ctx.font = '700 11px "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif';
           ctx.fillStyle = '#d9534f';
           ctx.fillText('👋 နှိပ်၍ ပါးရိုက်ဆုံးမပါ!', jitterX, by + 38);
 
